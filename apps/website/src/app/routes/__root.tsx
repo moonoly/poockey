@@ -1,31 +1,30 @@
-import { Button } from "@shared/components/ui/button";
-import globalCss from "@shared/styles/globals.css?url";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import globalCss from "~/app/globals.css?url";
 
 export const Route = createRootRoute({
+  errorComponent: ErrorComponent,
   head: () => ({
+    links: [
+      {
+        href: globalCss,
+        rel: "stylesheet",
+      },
+    ],
     meta: [
       {
         charSet: "utf-8",
       },
       {
-        name: "viewport",
         content: "width=device-width, initial-scale=1",
+        name: "viewport",
       },
       {
         title: "Manage Financials, Expenses, Incomes & Subscriptions | Poockey",
       },
     ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: globalCss,
-      },
-    ],
   }),
-  shellComponent: RootDocument,
   notFoundComponent: NotFoundComponent,
-  errorComponent: ErrorComponent,
+  shellComponent: RootDocument,
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
@@ -59,12 +58,10 @@ function NotFoundComponent() {
         </div>
 
         <div className="mt-10 flex">
-          <Button asChild variant={"secondary"}>
-            <a href="/">
-              <i className="fi fi-sr-arrow-alt-circle-left" />
-              Bring me back
-            </a>
-          </Button>
+          <a href="/">
+            <i className="fi fi-sr-arrow-alt-circle-left" />
+            Bring me back
+          </a>
         </div>
       </section>
     </main>
@@ -88,12 +85,10 @@ function ErrorComponent() {
         </div>
 
         <div className="mt-10 flex">
-          <Button asChild variant={"secondary"}>
-            <a href="/">
-              <i className="fi fi-sr-arrow-alt-circle-left" />
-              Bring me back
-            </a>
-          </Button>
+          <a href="/">
+            <i className="fi fi-sr-arrow-alt-circle-left" />
+            Bring me back
+          </a>
         </div>
       </section>
     </main>

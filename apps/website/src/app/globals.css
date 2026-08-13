@@ -5,7 +5,6 @@
 @import "tailwindcss";
 
 @theme {
-  --font-*: initial;
   --font-sans: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
@@ -40,8 +39,8 @@
   }
 
   body {
-    @apply text-base font-normal leading-normal! text-foreground bg-background font-sans antialiased selection:bg-blue-100/90 selection:text-blue-950;
     font-style: normal;
+    @apply text-base font-normal leading-normal text-foreground bg-background font-sans antialiased selection:bg-blue-100/90 selection:text-blue-950;
   }
 
   .fi {
@@ -67,12 +66,12 @@
   --tw-prose-td-borders: var(--color-border);
 
   font-size: var(--text-base);
-  line-height: calc(var(--spacing) * 7) !important;
   font-weight: var(--font-weight-normal);
+  line-height: calc(var(--spacing) * 7) !important;
 
   a {
-    text-decoration: "none";
     font-weight: 400 !important;
+    text-decoration: "none";
 
     &:hover {
       text-decoration: "underline";

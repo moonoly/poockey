@@ -2,13 +2,22 @@
   "$schema": "https://turborepo.com/schema.json",
   "tasks": {
     "build": {
-      "outputs": ["dist/**", ".output/**"]
+      "outputs": [
+        "dist/**",
+        ".output/**",
+        "build/**",
+        ".wrangler/**",
+        ".tanstack/**"
+      ]
     },
-    "//#check": {
+    "check": {
       "cache": false
     },
     "preview": {
-      "dependsOn": ["^build"],
+      "dependsOn": [
+        "^build",
+        "build"
+      ],
       "cache": false,
       "persistent": true
     },
@@ -16,6 +25,13 @@
       "persistent": true,
       "cache": false
     },
-    "clean": {}
+    "clean": {},
+    "deploy": {
+      "dependsOn": [
+        "^build",
+        "build",
+      ],
+      "cache": false
+    }
   }
 }

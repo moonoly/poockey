@@ -1,27 +1,36 @@
+import { cloudflare } from "@cloudflare/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
-import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
-import tsconfigPaths from "vite-tsconfig-paths";
 
 const config = defineConfig({
-  server: {
-    port: 3000,
-  },
   plugins: [
-    nitro(),
-    tsconfigPaths(),
     tailwindcss(),
+    cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart({
-      srcDirectory: "src/app",
+      prerender: {
+        autoStaticPathsDiscovery: true,
+        crawlLinks: true,
+        enabled: true,
+      },
       sitemap: {
         enabled: true,
-        host: "https://acronim.vercel.app",
+        host: "https://poockey.site",
       },
+      srcDirectory: "src/app",
     }),
     react(),
   ],
+  preview: {
+    port: 3000,
+  },
+  resolve: {
+    tsconfigPaths: true,
+  },
+  server: {
+    port: 3000,
+  },
 });
 
 export default config;

@@ -1,16 +1,16 @@
-import { HeroSection } from "@features/landing";
-import { generatedMetadata } from "@shared/libs/shared-metadata";
 import { createFileRoute } from "@tanstack/react-router";
+import { HeroSection } from "~/components/hero";
+import { generatedMetadata } from "~/libs/shared-metadata";
 
 export const Route = createFileRoute("/")({
+  component: RouteComponent,
   head: () => ({
     meta: generatedMetadata({
-      title: "Manage Financials, Expenses, Incomes & Subscriptions | Goodie",
       description:
         "All in one tools to manage your personal financials, track all expenses, incomes and your own subscriptions",
+      title: "Manage Financials, Expenses, Incomes & Subscriptions | Goodie",
     }),
   }),
-  component: RouteComponent,
 });
 
 function RouteComponent() {

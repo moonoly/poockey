@@ -18,10 +18,7 @@
     "noUncheckedSideEffectImports": true,
     "baseUrl": ".",
     "paths": {
-      "@features/*": ["./src/features/*"],
-      "@shared/*": ["./src/shared/*"],
-      "@/*": ["./src/*"],
-      "~/*": ["./*"]
+      "~/*": ["./src/*"]
     },
     "strictNullChecks": true
   }

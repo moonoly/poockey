@@ -1,8 +1,8 @@
-type GeneratedMetadataInput = {
-  title: string;
+interface GeneratedMetadataInput {
   description: string;
   image?: string;
-};
+  title: string;
+}
 
 export function generatedMetadata({
   title,
@@ -20,57 +20,57 @@ export function generatedMetadata({
   return [
     { title },
     {
-      name: "description",
       content: description,
+      name: "description",
     },
     {
-      name: "keywords",
       content:
         "Personal Finances Tools, Expenses Tracker, Incomes Tracker, Subscription Tracker, AI, Money Tracker",
+      name: "keywords",
     },
-    { name: "creator", content: "nyomansunima" },
-    { name: "publisher", content: "nyomansunima" },
-    { name: "application-name", content: "Nyoman Sunima" },
+    { content: "nyomansunima", name: "creator" },
+    { content: "nyomansunima", name: "publisher" },
+    { content: "Nyoman Sunima", name: "application-name" },
     {
-      name: "google-site-verification",
       content: "SQvd-mmeO1RUbsqC1I3poFzt9dGmjtrkDHQkzOkk2ns",
+      name: "google-site-verification",
     },
-    { name: "category", content: "Websites" },
-    { name: "generator", content: "Tanstack Start" },
-    { name: "pinterest-rich-pin", content: "true" },
+    { content: "Websites", name: "category" },
+    { content: "Tanstack Start", name: "generator" },
+    { content: "true", name: "pinterest-rich-pin" },
     {
-      name: "og:title",
       content: title,
+      name: "og:title",
     },
     {
-      name: "og:description",
       content: description,
+      name: "og:description",
     },
     {
-      name: "og:image",
       content:
         image ??
         "https://cdn.hashnode.com/res/hashnode/image/upload/v1764905166082/f13aa8de-a203-4770-ad43-a379259a121c.png",
+      name: "og:image",
     },
-    { name: "og:locale", content: "en_US" },
-    { name: "og:type", content: "website" },
+    { content: "en_US", name: "og:locale" },
+    { content: "website", name: "og:type" },
 
     {
-      name: "twitter:title",
       content: title,
+      name: "twitter:title",
     },
     {
-      name: "twitter:description",
       content: description,
+      name: "twitter:description",
     },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:site", content: "nyomansunima" },
-    { name: "twitter:creator", content: "@nyomansunima" },
+    { content: "summary_large_image", name: "twitter:card" },
+    { content: "nyomansunima", name: "twitter:site" },
+    { content: "@nyomansunima", name: "twitter:creator" },
     {
-      name: "twitter:image",
       content:
         image ??
         "https://cdn.hashnode.com/res/hashnode/image/upload/v1764905166082/f13aa8de-a203-4770-ad43-a379259a121c.png",
+      name: "twitter:image",
     },
   ];
 }
